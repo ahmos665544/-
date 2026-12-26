@@ -1,0 +1,8 @@
+{
+  "name": "Remix سكينة — القرآن والأذان والأذكار",
+  "description": "رفيقك اليومي لحفظ القرآن الكريم ومراجعته وقراءته، مع تنبيهات الأذان وأذكار الصباح والمساء والنوم والاستيقاظ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

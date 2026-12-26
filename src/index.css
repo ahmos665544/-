@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", "Tahoma", system-ui, sans-serif;
+  --font-quran: "Amiri", "Traditional Arabic", "Scheherazade New", Georgia, serif;
+  --color-canvas: #f7f6f1;
+  --color-surface: #ffffff;
+  --color-surface-muted: #efede6;
+  --color-border-hairline: #dfdbd0;
+  --color-ink: #171917;
+  --color-ink-muted: #5b5e57;
+  --color-emerald-deep: #144e3b;
+  --color-emerald-hover: #0e3a2c;
+  --color-brass: #9a742b;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-quran {
+  font-family: var(--font-quran);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Compositor-only animations for the Cat Companion & Gift Box */
+@keyframes cat-wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-26deg);
+  }
+  40% {
+    transform: rotate(12deg);
+  }
+  60% {
+    transform: rotate(-22deg);
+  }
+  80% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes cat-peek-in {
+  0% {
+    transform: translateY(70px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes cat-walk-in-out-rtl {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  20% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  65% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+}
+
+@keyframes cat-walk-in-out-ltr {
+  0% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+  20% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  65% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+@keyframes gift-drop-in {
+  0% {
+    transform: translateY(-28px) scale(0.85);
+    opacity: 0;
+  }
+  65% {
+    transform: translateY(4px) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes gift-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes gift-lid-pop {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-56px) rotate(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gift-sparkle {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 0px), var(--ty, -60px)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes speech-pop {
+  0% {
+    transform: translateY(10px) scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-cat-wave {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: cat-wave 1.8s ease-in-out infinite;
+}
+
+.animate-cat-peek {
+  animation: cat-peek-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cat-delivery-rtl {
+  animation: cat-walk-in-out-rtl 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-cat-delivery-ltr {
+  animation: cat-walk-in-out-ltr 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-gift-drop {
+  animation: gift-drop-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-gift-float {
+  animation: gift-float 2.2s ease-in-out infinite;
+}
+
+.animate-gift-lid-pop {
+  animation: gift-lid-pop 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-gift-sparkle {
+  animation: gift-sparkle 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-speech-pop {
+  animation: speech-pop 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
